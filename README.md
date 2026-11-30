@@ -99,7 +99,8 @@ En la carpeta `docs/`:
 
 - `openapi.yaml`: todos los endpoints con sus respuestas y errores.
 - `ERD.md`: modelo entidad-relación.
-- `UML-Proyecto-DS4-EQ5-2026.png`: diagrama de clases.
+- `UML-Proyecto-DS4-EQ5-2026_Actualizado.png`: diagrama de clases actualizado con recursos, evaluaciones y sesiones.
+- `UML-Proyecto-DS4-EQ5-2026.png`: primera versión del diagrama de clases (semana 1).
 
 ## Estructura
 
