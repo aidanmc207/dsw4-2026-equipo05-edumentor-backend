@@ -143,6 +143,14 @@ public class SesionService {
                 .toList();
     }
 
+    // Para el coordinador: todas las sesiones del sistema, de la más reciente a la más antigua
+    @Transactional(readOnly = true)
+    public List<SesionResponseDTO> listarTodas() {
+        return sesionRepository.listarTodas().stream()
+                .map(SesionResponseDTO::desde)
+                .toList();
+    }
+
     private void validarTraslape(Usuario usuario, String quien, LocalDateTime inicio, Integer duracionMinutos) {
         LocalDateTime fin = inicio.plusMinutes(duracionMinutos);
         LocalDateTime desde = inicio.toLocalDate().atStartOfDay();

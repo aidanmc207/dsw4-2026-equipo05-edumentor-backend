@@ -34,6 +34,11 @@ public class SesionController {
         return ResponseEntity.status(HttpStatus.CREATED).body(creada);
     }
 
+    @GetMapping
+    public List<SesionResponseDTO> listarTodas() {
+        return sesionService.listarTodas();
+    }
+
     @GetMapping("/mias")
     public List<SesionResponseDTO> listarMisSesiones(Authentication autenticacion) {
         return sesionService.listarMisSesiones(autenticacion.getName());

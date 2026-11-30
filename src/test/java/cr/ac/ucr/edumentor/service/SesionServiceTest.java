@@ -142,6 +142,17 @@ class SesionServiceTest {
     }
 
     @Test
+    void listarTodasDevuelveLasSesionesDeTodosLosUsuarios() {
+        SesionTutoria sesion = new SesionTutoria(estudiante, tutor, materia, manana9am, 60, Modalidad.VIRTUAL);
+        when(sesionRepository.listarTodas()).thenReturn(List.of(sesion));
+
+        List<SesionResponseDTO> sesiones = sesionService.listarTodas();
+
+        assertEquals(1, sesiones.size());
+        assertEquals("Introducción a la Computación", sesiones.get(0).nombreMateria());
+    }
+
+    @Test
     void noSePuedeIniciarUnaSesionAntesDeLaHoraPactada() {
         SesionTutoria sesion = new SesionTutoria(estudiante, tutor, materia,
                 LocalDateTime.now().plusHours(3), 60, Modalidad.VIRTUAL);

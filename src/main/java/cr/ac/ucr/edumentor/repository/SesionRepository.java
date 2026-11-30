@@ -28,6 +28,11 @@ public interface SesionRepository extends JpaRepository<SesionTutoria, Long> {
     List<SesionTutoria> listarPorParticipante(@Param("usuarioId") Long usuarioId);
 
     @Query("select s from SesionTutoria s "
+            + "join fetch s.estudiante join fetch s.tutor join fetch s.materia "
+            + "order by s.fechaHora desc")
+    List<SesionTutoria> listarTodas();
+
+    @Query("select s from SesionTutoria s "
             + "where s.estado = :estado "
             + "and (s.tutor.id = :usuarioId or s.estudiante.id = :usuarioId) "
             + "and s.fechaHora >= :desde and s.fechaHora < :hasta")
