@@ -111,8 +111,12 @@ public class SesionService {
         SesionTutoria sesion = buscarSesion(sesionId);
         validarTutor(sesion, emailUsuario);
         exigirEstado(sesion, EstadoSesion.CONFIRMED, "iniciar");
-        if (LocalDateTime.now().isBefore(sesion.getFechaHora())) {
+                LocalDateTime ahora = LocalDateTime.now();
+        if (ahora.isBefore(sesion.getFechaHora())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Todavía no es la hora de la sesión");
+        }
+        if (ahora.isAfter(sesion.getFechaHora().plusMinutes(sesion.getDuracionMinutos()))) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La hora de la sesión ya pasó");
         }
         sesion.setEstado(EstadoSesion.IN_SESSION);
         return SesionResponseDTO.desde(sesion);
