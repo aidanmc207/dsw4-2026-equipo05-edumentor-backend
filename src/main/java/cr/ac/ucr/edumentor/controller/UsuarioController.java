@@ -1,5 +1,6 @@
 package cr.ac.ucr.edumentor.controller;
 
+import cr.ac.ucr.edumentor.dto.TutorResponseDTO;
 import cr.ac.ucr.edumentor.dto.UsuarioResponseDTO;
 import cr.ac.ucr.edumentor.dto.UsuarioUpdateDTO;
 import cr.ac.ucr.edumentor.entity.Rol;
@@ -34,7 +35,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/tutores")
-    public List<UsuarioResponseDTO> listarTutores() {
+    public List<TutorResponseDTO> listarTutores() {
         return usuarioService.listarTutores();
     }
 
@@ -50,8 +51,9 @@ public class UsuarioController {
     }
 
     @PutMapping("/{id}")
-    public UsuarioResponseDTO actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioUpdateDTO dto) {
-        return usuarioService.actualizar(id, dto);
+    public UsuarioResponseDTO actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioUpdateDTO dto,
+                                         Authentication autenticacion) {
+        return usuarioService.actualizar(id, dto, autenticacion.getName());
     }
 
     @DeleteMapping("/{id}")
