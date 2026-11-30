@@ -96,7 +96,11 @@ public class SesionService {
                 throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Solo el estudiante puede retirar su solicitud");
             }
         } else if (sesion.getEstado() == EstadoSesion.CONFIRMED) {
-            if (LocalDateTime.now().plusHours(HORAS_MINIMAS_CANCELACION).isAfter(sesion.getFechaHora())) {
+            // La regla de 2 horas es solo para sesiones que no han empezado; si la hora ya llegó y nadie
+            // la inició, se puede cancelar para que no quede confirmada para siempre
+            LocalDateTime ahora = LocalDateTime.now();
+            boolean yaEmpezo = !ahora.isBefore(sesion.getFechaHora());
+            if (!yaEmpezo && ahora.plusHours(HORAS_MINIMAS_CANCELACION).isAfter(sesion.getFechaHora())) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Solo se puede cancelar con al menos 2 horas de anticipación");
             }
         } else {
@@ -111,7 +115,7 @@ public class SesionService {
         SesionTutoria sesion = buscarSesion(sesionId);
         validarTutor(sesion, emailUsuario);
         exigirEstado(sesion, EstadoSesion.CONFIRMED, "iniciar");
-                LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime ahora = LocalDateTime.now();
         if (ahora.isBefore(sesion.getFechaHora())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Todavía no es la hora de la sesión");
         }

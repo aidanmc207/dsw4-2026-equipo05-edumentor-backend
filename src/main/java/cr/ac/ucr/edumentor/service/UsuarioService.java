@@ -1,5 +1,6 @@
 package cr.ac.ucr.edumentor.service;
 
+import cr.ac.ucr.edumentor.dto.TutorResponseDTO;
 import cr.ac.ucr.edumentor.dto.UsuarioResponseDTO;
 import cr.ac.ucr.edumentor.dto.UsuarioUpdateDTO;
 import cr.ac.ucr.edumentor.entity.Rol;
@@ -37,8 +38,10 @@ public class UsuarioService {
     }
 
     @Transactional(readOnly = true)
-    public List<UsuarioResponseDTO> listarTutores() {
-        return listar(Rol.TUTOR);
+    public List<TutorResponseDTO> listarTutores() {
+        return usuarioRepository.findByRolOrderByApellidoAscNombreAsc(Rol.TUTOR).stream()
+                .map(TutorResponseDTO::desde)
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -54,8 +57,12 @@ public class UsuarioService {
     }
 
     @Transactional
-    public UsuarioResponseDTO actualizar(Long id, UsuarioUpdateDTO dto) {
+    public UsuarioResponseDTO actualizar(Long id, UsuarioUpdateDTO dto, String emailCoordinador) {
         Usuario usuario = buscarUsuario(id);
+        // Si el coordinador se quitara su propio rol, el sistema podría quedar sin nadie que lo administre
+        if (usuario.getEmail().equals(emailCoordinador) && dto.rol() != Rol.COORDINADOR) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No puede quitarse su propio rol de coordinador");
+        }
         usuario.setNombre(dto.nombre().trim());
         usuario.setApellido(dto.apellido().trim());
         usuario.setRol(dto.rol());

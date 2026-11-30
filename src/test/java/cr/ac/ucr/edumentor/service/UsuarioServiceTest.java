@@ -48,11 +48,24 @@ class UsuarioServiceTest {
         Usuario estudiante = new Usuario("C20001", "estudiante@ucr.ac.cr", "hash", "Sofía", "Araya", Rol.ESTUDIANTE);
         when(usuarioRepository.findById(4L)).thenReturn(Optional.of(estudiante));
 
-        UsuarioResponseDTO actualizado = usuarioService.actualizar(4L, new UsuarioUpdateDTO(" Sofía ", "Araya Mora", Rol.TUTOR));
+        UsuarioResponseDTO actualizado = usuarioService.actualizar(4L,
+                new UsuarioUpdateDTO(" Sofía ", "Araya Mora", Rol.TUTOR), "coordinador@ucr.ac.cr");
 
         assertEquals("Sofía", actualizado.nombre());
         assertEquals("Araya Mora", actualizado.apellido());
         assertEquals(Rol.TUTOR, actualizado.rol());
+    }
+
+    @Test
+    void coordinadorNoPuedeQuitarseSuPropioRol() {
+        Usuario coordinador = new Usuario("C00001", "coordinador@ucr.ac.cr", "hash", "Laura", "Quesada", Rol.COORDINADOR);
+        when(usuarioRepository.findById(1L)).thenReturn(Optional.of(coordinador));
+
+        ResponseStatusException error = assertThrows(ResponseStatusException.class, () -> usuarioService.actualizar(1L,
+                new UsuarioUpdateDTO("Laura", "Quesada", Rol.ESTUDIANTE), "coordinador@ucr.ac.cr"));
+
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
+        assertEquals(Rol.COORDINADOR, coordinador.getRol());
     }
 
     @Test
