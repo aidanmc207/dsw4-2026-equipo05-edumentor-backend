@@ -42,6 +42,7 @@ public class SeguridadConfig {
                         .requestMatchers("/api/auth/**", "/h2-console/**", "/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/usuarios/yo", "/api/usuarios/tutores").authenticated()
                         .requestMatchers("/api/usuarios/**").hasRole("COORDINADOR")
+                        .requestMatchers(HttpMethod.GET, "/api/sesiones").hasRole("COORDINADOR")
                         .requestMatchers(HttpMethod.GET, "/api/materias/**").authenticated()
                         .requestMatchers("/api/materias/**").hasRole("COORDINADOR")
                         .anyRequest().authenticated())

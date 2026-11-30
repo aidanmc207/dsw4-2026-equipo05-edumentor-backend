@@ -211,6 +211,24 @@ paths:
           $ref: '#/components/responses/Conflicto'
 
   /api/sesiones:
+    get:
+      tags: [Sesiones]
+      summary: Listar todas las sesiones
+      description: Solo el coordinador. Todas las sesiones del sistema, de la más reciente a la más antigua.
+      operationId: listarTodasLasSesiones
+      responses:
+        '200':
+          description: Todas las sesiones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SesionResponse'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '403':
+          $ref: '#/components/responses/SinPermiso'
     post:
       tags: [Sesiones]
       summary: Reservar una sesión
