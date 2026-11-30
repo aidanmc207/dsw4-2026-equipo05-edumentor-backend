@@ -55,7 +55,7 @@ Desde la API solo se pueden registrar estudiantes y tutores. El coordinador es e
 
 Qué puede hacer cada rol:
 
-- **Coordinador:** administra materias y usuarios, y puede ver los recursos y la evaluación de cualquier sesión.
+- **Coordinador:** administra materias y usuarios, consulta todas las sesiones del sistema y puede ver los recursos y la evaluación de cualquier sesión.
 - **Tutor:** registra sus bloques de disponibilidad, confirma o rechaza solicitudes, inicia la sesión a la hora pactada y la completa.
 - **Estudiante:** reserva sesiones dentro de la disponibilidad del tutor, cancela con al menos 2 horas de anticipación y califica la sesión al final.
 
