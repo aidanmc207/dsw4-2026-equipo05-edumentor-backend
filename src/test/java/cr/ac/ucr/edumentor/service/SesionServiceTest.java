@@ -116,6 +116,32 @@ class SesionServiceTest {
     }
 
     @Test
+    void sePuedeCancelarUnaSesionConfirmadaCuyaHoraYaPaso() {
+        SesionTutoria sesion = new SesionTutoria(estudiante, tutor, materia,
+                LocalDateTime.now().minusHours(3), 60, Modalidad.VIRTUAL);
+        sesion.setEstado(EstadoSesion.CONFIRMED);
+        when(sesionRepository.buscarConDetalle(1L)).thenReturn(java.util.Optional.of(sesion));
+
+        sesionService.cancelar(1L, "estudiante@ucr.ac.cr");
+
+        assertEquals(EstadoSesion.CANCELLED, sesion.getEstado());
+    }
+
+    @Test
+    void noSePuedeIniciarUnaSesionCuyaHoraYaPaso() {
+        SesionTutoria sesion = new SesionTutoria(estudiante, tutor, materia,
+                LocalDateTime.now().minusHours(3), 60, Modalidad.VIRTUAL);
+        sesion.setEstado(EstadoSesion.CONFIRMED);
+        when(sesionRepository.buscarConDetalle(1L)).thenReturn(java.util.Optional.of(sesion));
+
+        ResponseStatusException error = assertThrows(ResponseStatusException.class,
+                () -> sesionService.iniciar(1L, "tutor@ucr.ac.cr"));
+
+        assertEquals(HttpStatus.CONFLICT, error.getStatusCode());
+        assertEquals(EstadoSesion.CONFIRMED, sesion.getEstado());
+    }
+
+    @Test
     void noSePuedeIniciarUnaSesionAntesDeLaHoraPactada() {
         SesionTutoria sesion = new SesionTutoria(estudiante, tutor, materia,
                 LocalDateTime.now().plusHours(3), 60, Modalidad.VIRTUAL);
